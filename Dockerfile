@@ -1,4 +1,4 @@
-FROM python:3.11-bullseye
+FROM python:3.11-bookworm
 
 MAINTAINER William Lees william@lees.org.uk
 
