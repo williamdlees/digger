@@ -1,6 +1,10 @@
 Release Notes
 =============
 
+Changes in 0.9.0
+================
+- Massive performance improvement! Thanks to Ayelet Peres @Yale for the contributions.
+
 Changes in 0.8.3
 ================
 - Make notes for truncated sequences more informative.

@@ -1,3 +1,4 @@
 biopython>=1.81
+numpy
 receptor_utils>=0.0.69
 matplotlib-venn

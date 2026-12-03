@@ -48,7 +48,9 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Docker Image</a></li>
 <li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="news.html">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="news.html#changes-in-0-8-1">CHanges in 0.8.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="news.html#changes-in-0-8-3">Changes in 0.8.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="news.html#changes-in-0-8-2">Changes in 0.8.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="news.html#changes-in-0-8-1">Changes in 0.8.1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="news.html#changes-in-0-8-0">Changes in 0.8.0</a></li>
 <li class="toctree-l1"><a class="reference internal" href="news.html#changes-in-0-7-7">Changes in 0.7.7</a></li>
 <li class="toctree-l1"><a class="reference internal" href="news.html#changes-in-0-7-6">Changes in 0.7.6</a></li>
@@ -97,24 +99,28 @@
 <span id="docker"></span><h1>Docker Image<a class="headerlink" href="#docker-image" title="Permalink to this heading"></a></h1>
 <p>The Docker image contains a working installation of Digger and its dependencies. The examples described in this documentation
 are installed in the image at /digger/tests and can conveniently be run from the container.</p>
-<p>The image is available in Docker Hub at <a class="reference external" href="https://hub.docker.com/r/williamlees/digger">williamlees/digger</a>.</p>
+<p>The image is available in GitHub Container Registry at <code class="docutils literal notranslate"><span class="pre">ghcr.io/williamdlees/digger</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">latest</span></code> tag is built from the main branch; <code class="docutils literal notranslate"><span class="pre">stable</span></code> is built when a GitHub release is published.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pull the latest version</span>
-$ docker pull williamlees/digger:latest
+$ docker pull ghcr.io/williamdlees/digger:latest
 </pre></div>
 </div>
 <p>To use Digger from the command line, please use the following command in Linux/Mac/Windows:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$ docker run williamlees/digger:latest digger --help
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$ docker run ghcr.io/williamdlees/digger:latest digger --help
 </pre></div>
 </div>
 <p>To run commands within the container, please use the following command in Linux/Mac:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$ docker run -it -v <span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>:/scratch williamlees/digger:latest bash
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$ docker run -it -v <span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>:/scratch ghcr.io/williamdlees/digger:latest bash
 </pre></div>
 </div>
 <p>Or at the Windows command prompt:</p>
-<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="p">&gt;</span> docker run -it -v <span class="nv">%cd%</span>:/scratch  williamlees/digger:latest bash
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="p">&gt;</span> docker run -it -v <span class="nv">%cd%</span>:/scratch ghcr.io/williamdlees/digger:latest bash
 </pre></div>
 </div>
 <p>This will start a bash shell in the container, with the current directory mounted at /scratch. You can then run Digger commands as described in the documentation.</p>
+<p>The publishing workflows use the repository’s <code class="docutils literal notranslate"><span class="pre">GITHUB_TOKEN</span></code> with package write permission;
+Docker Hub credentials are no longer required. A newly published GHCR package may need to be
+made public in its package settings before it can be pulled without authentication.</p>
 </section>
 
 
