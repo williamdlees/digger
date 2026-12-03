@@ -48,7 +48,9 @@ def queries_for(refs, lo, hi):
 # 1. motif window scan
 strands = [assembly[:50000], simple.reverse_complement(assembly)[:50000]]
 windows = 0
-for f in sorted(glob.glob(os.path.join(os.path.dirname(digger.__file__), 'motifs/human/IGH/*_prob.csv'))):
+motif_files = sorted(glob.glob(os.path.join(os.path.dirname(digger.__file__), 'motifs/human/IGH/*_prob.csv')))
+assert motif_files, 'no human IGH motif files found'
+for f in motif_files:
     with open(f) as fi:
         m = Motif(os.path.basename(f), stream=fi)
     width = len(m.consensus)
